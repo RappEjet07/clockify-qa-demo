@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<body style="font-family:sans-serif;padding:16px">
+  <h3>Clockify Sandbox QA</h3>
+  <button id="b1">1. Test navigasi langsung (harus gagal)</button>
+  <button id="b2">2. Test lewat bridge Dt$5 (redirect ke example.com)</button>
+  <pre id="out"></pre>
+  <script>
+    const out = document.getElementById('out');
+    document.getElementById('b1').onclick = () => {
+      try {
+        window.top.location.href = 'https://example.com';
+        out.textContent = 'Tidak diblokir';
+      } catch (e) {
+        out.textContent = 'Diblokir sandbox (sesuai aturan): ' + e.name;
+      }
+    };
+    document.getElementById('b2').onclick = () => {
+      window.parent.postMessage(JSON.stringify({
+        action: 'navigate',
+        payload: { product: 'CLOCKIFY', type: 'redirect', param: 'https://example.com' }
+      }), '*');
+      out.textContent = 'Pesan navigate/redirect dikirim ke parent';
+    };
+  </script>
+</body>
+</html>
