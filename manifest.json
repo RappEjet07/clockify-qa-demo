@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.3",
+  "key": "clockify-sandbox-qa",
+  "name": "Sandbox QA Demo",
+  "baseUrl": "https://rappejet07.github.io/clockify-qa-demo",
+  "minimalSubscriptionPlan": "FREE",
+  "components": [
+    {
+      "type": "sidebar",
+      "label": "Sandbox QA",
+      "path": "/view.html",
+      "accessLevel": "EVERYONE"
+    }
+  ]
+}
